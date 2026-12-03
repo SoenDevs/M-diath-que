@@ -24,4 +24,12 @@ class Book extends Database {
         return $sql->fetchAll(PDO::FETCH_ASSOC);
     }
     
+    public function getAllAvailable()
+    {
+        $sql = $this->db->prepare("SELECT *, IF (is_available = 1, 'Disponible', 'Indisponible') as statut 
+        FROM books WHERE is_available = 1");
+        $sql->execute();
+        return $sql->fetchAll(PDO::FETCH_ASSOC);
+    }
+    
 }

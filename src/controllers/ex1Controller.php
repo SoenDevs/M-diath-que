@@ -12,4 +12,5 @@ render('ex1', false, [
 	'authors' => $aut->getAll(),
 	'membres' => $mem->getAll(),
 	'books' => $boo->getAll(),
+	'booksAvailable' => $boo->getAllAvailable(),
 ]);
