@@ -1,6 +1,7 @@
 <?php ob_start() ?>
 
-<h1>Accueil</h1>
+<h1>Exercice 1</h1>
+<a href="/">retour</a>
 
 <h2>R01 Toutes les catégories</h2>
 <?php render('table', true, [
@@ -36,6 +37,9 @@
 		'statut' => 'Statut',
 	],
 	'rows' => $membres,
+	'actions' => [
+	['link' => 'ex1?idmembre={id}', 'label' => 'Fiche'],
+	]
 ]) ?>
 
 <h2>R04 - Tous les livres</h2>
@@ -118,28 +122,41 @@
 ]) ?>
 
 <h2>R09 - Livre ONE</h2>
-<?php if(!empty($error['ID'])){ ?>
-    <p style="background-color: red;"><?= $error['ID'] ?></p>
+<?php if(!empty($error['idlivre'])){ ?>
+    <p style="background-color: red;"><?= $error['idlivre'] ?></p>
 <?php } ?>
 <?php
-if (!empty($_GET['id'])) {
-    render('table', true, [
-        'columns' => [
-            'id' => 'ID',
-            'title' => 'Titre',
-            'isbn' => 'ID Livre',
-            'publication_year' => 'Date Pub°',
-            'page_count' => 'Nb page',
-            'price' => 'Prix',
-            'statut' => 'Statut',
-            'category_id' => 'Cat ID',
-            'author_id' => 'Auth ID',
-        ],
-        'rows' => $getOne,
-    ]);
-} else { ?>
-<p>Acun livre</p>
+render('table', true, [
+    'columns' => [
+        'id' => 'ID',
+        'title' => 'Titre',
+        'isbn' => 'ID Livre',
+        'publication_year' => 'Date Pub°',
+        'page_count' => 'Nb page',
+        'price' => 'Prix',
+        'statut' => 'Statut',
+        'category_id' => 'Cat ID',
+        'author_id' => 'Auth ID',
+    ],
+    'rows' => $oneBook,
+]); ?>
+
+<h2>Fiche membre</h2>
+<?php if(!empty($error['idmembre'])){ ?>
+    <p style="background-color: red;"><?= $error['idmembre'] ?></p>
 <?php } ?>
+<?php render('table', true, [
+    'columns' => [
+        'id'          => 'ID',
+		'last_name'        => 'Nom',
+		'first_name' => 'Prénom',
+		'email' => 'Email',
+		'phone' => 'Numéro de téléphone',
+		'registered_at' => 'Enregistré le',
+		'statut' => 'Statut',
+    ],
+    'rows' => $oneMember,
+]); ?>
 
 <?php
 render('default', true, [

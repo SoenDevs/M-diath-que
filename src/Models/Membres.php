@@ -28,4 +28,20 @@ class Membres extends Database {
         $sql->execute();
         return $sql->fetchAll(PDO::FETCH_ASSOC);
     }
+
+    public function setId($value)
+    {
+        if (empty($value))
+            throw new Exception('Id obligatoire !');
+        $this->id = $value;
+    }
+
+
+    public function getOne()
+    {
+        $sql = $this->db->prepare('SELECT * from members WHERE id = :id');
+        $sql->bindValue(':id', $this->id, PDO::PARAM_INT);
+        $sql->execute();
+        return $sql->fetchAll(PDO::FETCH_ASSOC);
+    }
 }

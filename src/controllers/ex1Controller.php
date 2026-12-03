@@ -5,17 +5,25 @@ $aut = new Models\Author();
 $mem = new Models\Membres();
 $boo = new Models\Book();
 $error = [];
+$OneBook = [];
+$oneMember = [];
 
-$OneBook = "";
 if(!empty($_GET['id'])){
-
     try {
         $boo->setId($_GET["id"]);
         $OneBook = $boo->get();
     }catch(\Exception $e) {
-        $error['ID'] = $e->getMessage();
+        $error['idlivre'] = $e->getMessage();
     }
-   
+}
+
+if (!empty($_GET['idmembre'])) {
+    try {
+        $mem->setId($_GET['idmembre']);
+        $oneMember = $mem->getOne();
+    } catch (\Exception $e) {
+        $error['idmembre'] = $e->getMessage();
+    }
 }
 
 render('ex1', false, [
@@ -28,5 +36,6 @@ render('ex1', false, [
 	'membresActif' => $mem->getAllActif(),
 	'booksRecent' => $boo->getRecentBook(),
 	'booksLowPrice' => $boo->getLowPrice(),
-	'getOne' => $OneBook,
+	'oneBook' => $OneBook,
+	'oneMember' => $oneMember,
 ]);
