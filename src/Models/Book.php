@@ -1,0 +1,27 @@
+<?php
+
+namespace Models;
+
+use Exception;
+use PDO;
+
+class Book extends Database {
+    private $id;
+    private $title;
+    private $isbn;
+    private $publication_year;
+    private $page_count;
+    private $price;
+    private $is_available;
+    private $category_id;
+    private $author_id;
+
+    public function getAll()
+    {
+        $sql = $this->db->prepare("SELECT *, IF (is_available = 1, 'Disponible', 'Indisponible') as statut 
+        FROM books");
+        $sql->execute();
+        return $sql->fetchAll(PDO::FETCH_ASSOC);
+    }
+    
+}

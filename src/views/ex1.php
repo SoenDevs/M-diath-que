@@ -35,6 +35,21 @@
 	'rows' => $membres,
 ]) ?>
 
+<?php render('table', true, [
+	'columns' => [
+		'id'          => 'ID',
+		'title'        => 'Titre',
+		'isbn' => 'ID Livre',
+		'publication_year' => 'Date Pub°',
+		'page_count' => 'Nb page',
+		'price' => 'Prix',
+		'statut' => 'Statut',
+		'category_id' => 'Cat ID',
+		'author_id' => 'Auth ID',
+	],
+	'rows' => $books,
+]) ?>
+
 <?php
 render('default', true, [
 	'title' => 'Acceuil',
