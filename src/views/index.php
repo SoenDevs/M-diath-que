@@ -5,7 +5,8 @@
 <nav>
     <li><a href="read">Exercice READ</a></li>
     <li><a href="create">Exercice CREATE</a></li>
-    <li><a href="categoryEdit">Exercice UPDATE</a></li>
+    <li><a href="categoryEdit">Exercice UPDATE - Category</a></li>
+    <li><a href="authorEdit">Exercice UPDATE - Author</a></li>
     <li><a href="categoryDelete">Exercice DELETE</a></li>
 </nav>
 

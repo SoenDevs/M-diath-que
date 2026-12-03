@@ -1,8 +1,5 @@
 <?php 
 $cat = new Models\Category();
-$aut = new Models\Author();
-$mem = new Models\Membres();
-$boo = new Models\Book();
 $error = [];
 $category = false;
 
@@ -33,7 +30,6 @@ if ($category && !empty($_POST)){
     if(empty($error)){
         try {
             $cat->update();
-            redirectTo('/categoryEdit?id='.$_GET['id']);
         } catch(\Exception){
             $error['global'] = "Erreur survenue.";
         }

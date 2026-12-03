@@ -1,8 +1,5 @@
 <?php 
 $cat = new Models\Category();
-$aut = new Models\Author();
-$mem = new Models\Membres();
-$boo = new Models\Book();
 $error = [];
 $category = false;
 

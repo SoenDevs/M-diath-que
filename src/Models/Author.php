@@ -60,4 +60,40 @@ class Author extends Database
         $sql->bindValue(':birth_year', $this->birth_year, PDO::PARAM_STR);
         $sql->execute();
     }
+
+    public function setId(int $value)
+    {
+        if (empty($value)) throw new Exception("L'id ne peut être vide.");
+        $this->id = $value;
+    }
+
+    public function get()
+    {
+        $queryExecute = $this->db->prepare(
+            "SELECT * FROM authors WHERE id = :id",
+        );
+        $queryExecute->bindValue(':id', $this->id, PDO::PARAM_INT);
+        $queryExecute->execute();
+        return $queryExecute->fetch(PDO::FETCH_ASSOC);
+    }
+
+    public function update()
+    {
+        $sql = $this->db->prepare(
+            "UPDATE authors SET`last_name`= :last_name, `first_name` = :first_name, `nationality` = :nationality, `birth_year` = :birth_year
+            WHERE id = :id
+        ");
+        $sql->bindValue(':last_name', $this->last_name, PDO::PARAM_STR);
+        $sql->bindValue(':first_name', $this->first_name, PDO::PARAM_STR);
+        $sql->bindValue(':nationality', $this->nationality, PDO::PARAM_STR);
+        $sql->bindValue(':birth_year', $this->birth_year, PDO::PARAM_STR);
+        $sql->bindValue(':id', $this->id, PDO::PARAM_INT);
+        $sql->execute();
+        $sql->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    public function delete(){
+        $sql = $this->db->prepare('DELETE FROM `authors` WHERE id = :id');
+        $sql->bindValue(':id', $this->id, PDO::PARAM_INT);
+    }
 }

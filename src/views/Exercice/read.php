@@ -27,6 +27,9 @@
 		'birth_year' => 'Naissance',
 	],
 	'rows' => $authors,
+	'actions' => [
+	    ['link'=>'authorEdit?id={id}', 'label' => 'Modifier'],
+	]
 ]) ?>
 
 <h2>R03 - Tous les membres</h2>
