@@ -12,8 +12,8 @@
 	],
 	'rows' => $categories,
 	'actions' => [
-	['link' => 'ex3?id={id}', 'label' => 'Modifier'],
-	['link' => 'ex4?id={id}', 'label' => 'Supprimer'],
+	['link' => 'categoryEdit?id={id}', 'label' => 'Modifier'],
+	['link' => 'categoryDelete?id={id}', 'label' => 'Supprimer'],
 	],
 ]) ?>
 
@@ -42,7 +42,7 @@
 	],
 	'rows' => $membres,
 	'actions' => [
-	['link' => 'ex1?idmembre={id}', 'label' => 'Fiche'],
+	['link' => 'read?idmembre={id}', 'label' => 'Fiche'],
 	]
 ]) ?>
 
@@ -61,7 +61,7 @@
         ],
 	'rows' => $books,
 	'actions' => [
-	    ['link' => 'ex1?id={id}', 'label' => 'Afficher'],
+	    ['link' => 'read?id={id}', 'label' => 'Afficher'],
 	],
 ]) ?>
 
@@ -165,7 +165,7 @@ render('table', true, [
 <?php
 render('default', true, [
 	'title' => 'Ex',
-	'css' => 'ex1',
+	'css' => 'read',
 	'content' => ob_get_clean(),
 ]);
 ?>

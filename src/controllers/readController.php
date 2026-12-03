@@ -26,7 +26,7 @@ if (!empty($_GET['idmembre'])) {
     }
 }
 
-render('Exercice/ex1', false, [
+render('Exercice/read', false, [
     'error' => $error,
     'categories' => $cat->getAll(),
 	'authors' => $aut->getAll(),

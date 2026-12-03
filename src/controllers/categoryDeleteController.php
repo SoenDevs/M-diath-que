@@ -18,29 +18,21 @@ if (!empty($_GET['id'])) {
     $error['global'] = 'Aucune catégorie choisie.';
 }
 
-if ($category && !empty($_POST)){
-    try {
-        $cat->setName($_POST['name_cat']);
-    } catch(\Exception $e) {
-        $error['name_cat'] = $e->getMessage();
-    }
-    try {
-        $cat->setDesc($_POST['desc_cat']);
-    } catch(\Exception $e) {
-        $error['desc_cat'] = $e->getMessage();
-    }
-
-    if(empty($error)){
+if ($category && isset($_POST['delete'])) {
+    $nb = $cat->countBooks();
+    if ($nb > 0) {
+        $error['global'] = "Impossible : $nb livre(s) utilisent cette catégorie.";
+    } else {
         try {
-            $cat->update();
-            redirectTo('ex3?id='.$_GET['id']);
-        } catch(\Exception){
-            $error['global'] = "Erreur survenue.";
+            $cat->delete();
+            redirectTo('/read');
+        } catch (\Exception $e) {
+            $error['global'] = 'Erreur lors de la suppression.';
         }
     }
 }
 
-render('Exercice/ex3', false, [
+render('Exercice/categoryDelete', false, [
     'error' => $error,
     'category' => $category,
 ]);

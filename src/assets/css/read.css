@@ -1,4 +1,4 @@
-/* Tableaux sur deux colonnes (page ex1 uniquement) */
+/* Tableaux sur deux colonnes (page read uniquement) */
 main { columns: 2; gap: 30px; }
 h1, h1 + a { column-span: all; }
 h2 { break-after: avoid; }

@@ -49,6 +49,6 @@
 
 <?php render('default', true, [
     'title' => 'Ex',
-	'css' => 'ex2',
+	'css' => 'create',
 	'content' => ob_get_clean(),
 ]); ?>

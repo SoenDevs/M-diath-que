@@ -9,12 +9,12 @@
     <p>Vous êtes sur le point de supprimer « <?= htmlspecialchars($category['name']) ?> ».</p>
     <form action="" method="post">
         <input type="submit" name="delete" value="Oui, supprimer">
-        <a href="/ex1">Annuler</a>
+        <a href="/read">Annuler</a>
     </form>
 <?php } ?>
 
 <?php render('default', true, [
     'title' => 'Ex',
-	'css' => 'ex4',
+	'css' => '',
 	'content' => ob_get_clean(),
 ]); ?>

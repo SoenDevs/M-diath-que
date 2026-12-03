@@ -21,7 +21,7 @@ if (!empty($_POST)) {
         if(empty($error)){
             try {
                 $cat->addCat();
-                redirectTo('ex2');
+                redirectTo('/create');
             } catch(\Exception){
                 $error['global'] = "Erreur survenue.";
             }
@@ -53,7 +53,7 @@ if (!empty($_POST)) {
         if(empty($error)){
             try {
                 $aut->addAuthor();
-                redirectTo('ex2');
+                redirectTo('/create');
             } catch(\Exception){
                 $error['global'] = "Erreur survenue.";
             }
@@ -61,6 +61,6 @@ if (!empty($_POST)) {
     }
 }
 
-render('Exercice/ex2', false, [
+render('Exercice/create', false, [
     'error' => $error,
 ]);

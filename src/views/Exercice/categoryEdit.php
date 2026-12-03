@@ -22,6 +22,6 @@
 
 <?php render('default', true, [
     'title' => 'Ex',
-	'css' => 'ex3',
+	'css' => '',
 	'content' => ob_get_clean(),
 ]); ?>
