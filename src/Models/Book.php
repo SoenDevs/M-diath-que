@@ -31,5 +31,12 @@ class Book extends Database {
         $sql->execute();
         return $sql->fetchAll(PDO::FETCH_ASSOC);
     }
+
+    public function getRecentBook()
+    {
+        $sql = $this->db->prepare('SELECT * FROM books ORDER BY publication_year DESC LIMIT 5');
+        $sql->execute();
+        return $sql->fetchAll(PDO::FETCH_ASSOC);
+    }
     
 }
