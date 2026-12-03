@@ -2,6 +2,7 @@
 
 <h1>Accueil</h1>
 
+<h2>R01 Toutes les catégories</h2>
 <?php render('table', true, [
 	'columns' => [
 		'id'          => 'ID',
@@ -11,6 +12,7 @@
 	'rows' => $categories,
 ]) ?>
 
+<h2>R02 Auters ordre ASC</h2>
 <?php render('table', true, [
 	'columns' => [
 		'id'          => 'ID',
@@ -22,6 +24,7 @@
 	'rows' => $authors,
 ]) ?>
 
+<h2>R03 - Tous les membres</h2>
 <?php render('table', true, [
 	'columns' => [
 		'id'          => 'ID',
@@ -29,12 +32,13 @@
 		'first_name' => 'Prénom',
 		'email' => 'Email',
 		'phone' => 'Numéro de téléphone',
-		'registred_at' => 'Enregistré le',
+		'registered_at' => 'Enregistré le',
 		'statut' => 'Statut',
 	],
 	'rows' => $membres,
 ]) ?>
 
+<h2>R04 - Tous les livres</h2>
 <?php render('table', true, [
 	'columns' => [
 		'id'          => 'ID',
@@ -50,6 +54,7 @@
 	'rows' => $books,
 ]) ?>
 
+<h2>R05 - Livre dispo</h2>
 <?php render('table', true, [
 	'columns' => [
 		'id'          => 'ID',
@@ -58,11 +63,23 @@
 		'publication_year' => 'Date Pub°',
 		'page_count' => 'Nb page',
 		'price' => 'Prix',
-		'statut' => 'Statut',
 		'category_id' => 'Cat ID',
 		'author_id' => 'Auth ID',
 	],
 	'rows' => $booksAvailable,
+]) ?>
+
+<h2>R06 - Membres actif</h2>
+<?php render('table', true, [
+	'columns' => [
+		'id'          => 'ID',
+		'last_name'        => 'Nom',
+		'first_name' => 'Prénom',
+		'email' => 'Email',
+		'phone' => 'Numéro de téléphone',
+		'registered_at' => 'Enregistré le',
+	],
+	'rows' => $membresActif,
 ]) ?>
 
 <?php

@@ -13,4 +13,5 @@ render('ex1', false, [
 	'membres' => $mem->getAll(),
 	'books' => $boo->getAll(),
 	'booksAvailable' => $boo->getAllAvailable(),
+	'membresActif' => $mem->getAllActif(),
 ]);

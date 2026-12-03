@@ -21,4 +21,11 @@ class Membres extends Database {
         $sql->execute();
         return $sql->fetchAll(PDO::FETCH_ASSOC);
     }
+
+    public function getAllActif()
+    {
+        $sql = $this->db->prepare("SELECT * FROM members WHERE is_active = 1 ORDER BY registered_at DESC");
+        $sql->execute();
+        return $sql->fetchAll(PDO::FETCH_ASSOC);
+    }
 }
