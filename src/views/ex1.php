@@ -11,6 +11,17 @@
 	'rows' => $categories,
 ]) ?>
 
+<?php render('table', true, [
+	'columns' => [
+		'id'          => 'ID',
+		'last_name'        => 'Nom',
+		'first_name' => 'Prénom',
+		'nationality' => 'Nationalité',
+		'birth_year' => 'Naissance',
+	],
+	'rows' => $authors,
+]) ?>
+
 <?php
 render('default', true, [
 	'title' => 'Acceuil',
