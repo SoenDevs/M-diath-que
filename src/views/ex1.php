@@ -114,6 +114,28 @@
 	'rows' => $booksLowPrice,
 ]) ?>
 
+<h2>R09 - Livre ONE</h2>
+<?php
+
+if (!empty($_GET['id'])) {
+    render('table', true, [
+        'columns' => [
+            'id' => 'ID',
+            'title' => 'Titre',
+            'isbn' => 'ID Livre',
+            'publication_year' => 'Date Pub°',
+            'page_count' => 'Nb page',
+            'price' => 'Prix',
+            'statut' => 'Statut',
+            'category_id' => 'Cat ID',
+            'author_id' => 'Auth ID',
+        ],
+        'rows' => $getOne,
+    ]);
+} else { ?>
+<p>Acun livre</p>
+<?php } ?>
+
 <?php
 render('default', true, [
 	'title' => 'Acceuil',
@@ -121,3 +143,4 @@ render('default', true, [
 	'content' => ob_get_clean(),
 ]);
 ?>
+

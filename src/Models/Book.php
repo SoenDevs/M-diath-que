@@ -45,5 +45,17 @@ class Book extends Database {
         $sql->execute();
         return $sql->fetchAll(PDO::FETCH_ASSOC);
     }
-    
+
+    public function setId($value)
+    {
+        $this->id = $value;
+    }
+
+    public function get()
+    {
+        $sql = $this->db->prepare('SELECT * FROM books WHERE id = :id');
+        $sql->bindValue(':id', $this->id, PDO::PARAM_INT);
+        $sql->execute();
+        return $sql->fetchAll(PDO::FETCH_ASSOC);
+    }
 }
