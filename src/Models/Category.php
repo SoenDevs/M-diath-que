@@ -17,6 +17,14 @@ class Category extends Database
 		$queryExecute->execute();
         return $queryExecute->fetchAll(PDO::FETCH_ASSOC);
 	}
+
+	public function get()
+	{
+        $queryExecute = $this->db->prepare('SELECT * FROM categories WHERE id = :id');
+        $queryExecute->bindValue(':id', $this->id, PDO::PARAM_INT);
+		$queryExecute->execute();
+        return $queryExecute->fetch(PDO::FETCH_ASSOC);
+	}
 	
 	public function setName(string $value)
 	{   
@@ -38,5 +46,20 @@ class Category extends Database
         $sql->bindValue(':name', $this->name, PDO::PARAM_STR);
         $sql->bindValue(':description', $this->description, PDO::PARAM_STR);
         $sql->execute();
+	}
+
+	public function setId(int $value)
+	{
+        if (empty($value)) throw new Exception('Vous devez mettre un ID !');
+        $this->id = $value;
+	}
+
+	public function update()
+	{
+        $sql = $this->db->prepare('UPDATE categories SET `name` = :name, `description` = :description WHERE id = :id');
+        $sql->bindValue(':name', $this->name, PDO::PARAM_STR);
+        $sql->bindValue(':description', $this->description, PDO::PARAM_STR);
+        $sql->bindValue(':id', $this->id, PDO::PARAM_INT);
+        return $sql->execute();
 	}
 }

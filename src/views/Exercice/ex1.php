@@ -11,9 +11,9 @@
 		'description' => 'Description',
 	],
 	'rows' => $categories,
-	// 'actions' => [
-	// ['link' => 'ex2?id={id}', 'label' => 'Modifier'],
-	// ],
+	'actions' => [
+	['link' => 'ex3?id={id}', 'label' => 'Modifier'],
+	],
 ]) ?>
 
 <h2>R02 Auters ordre ASC</h2>
@@ -163,7 +163,7 @@ render('table', true, [
 
 <?php
 render('default', true, [
-	'title' => 'Acceuil',
+	'title' => 'Ex',
 	'css' => 'ex1',
 	'content' => ob_get_clean(),
 ]);

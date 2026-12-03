@@ -5,6 +5,8 @@
 <nav>
     <li><a href="ex1">Exercice READ</a></li>
     <li><a href="ex2">Exercice CREATE</a></li>
+    <li><a href="ex3">Exercice UPDATE</a></li>
+    <li><a href="ex4">Exercice DELETE</a></li>
 </nav>
 
 <?php

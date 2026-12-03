@@ -48,7 +48,7 @@
 </form>
 
 <?php render('default', true, [
-    'title' => 'Acceuil',
+    'title' => 'Ex',
 	'css' => 'ex2',
 	'content' => ob_get_clean(),
 ]); ?>
