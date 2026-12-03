@@ -22,6 +22,19 @@
 	'rows' => $authors,
 ]) ?>
 
+<?php render('table', true, [
+	'columns' => [
+		'id'          => 'ID',
+		'last_name'        => 'Nom',
+		'first_name' => 'Prénom',
+		'email' => 'Email',
+		'phone' => 'Numéro de téléphone',
+		'registred_at' => 'Enregistré le',
+		'statut' => 'Statut',
+	],
+	'rows' => $membres,
+]) ?>
+
 <?php
 render('default', true, [
 	'title' => 'Acceuil',

@@ -4,11 +4,10 @@ use Models\Category;
 
 $cat = new Models\Category();
 $aut = new Models\Author();
-
-$categories = $cat->getAll();
-$authors = $aut->getAll();
+$mem = new Models\Membres();
 
 render('ex1', false, [
-	'categories' => $categories,
-	'authors' => $authors,
+    'categories' => $cat->getAll(),
+	'authors' => $aut->getAll(),
+	'membres' => $mem->getAll(),
 ]);
