@@ -76,6 +76,5 @@ class Category extends Database
         $sql = $this->db->prepare('DELETE FROM categories WHERE id = :id');
         $sql->bindValue(':id', $this->id, PDO::PARAM_INT);
         $sql->execute();
-        return $sql->rowCount();
 	}
 }

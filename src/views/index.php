@@ -7,7 +7,8 @@
     <li><a href="create">Exercice CREATE</a></li>
     <li><a href="categoryEdit">Exercice UPDATE - Category</a></li>
     <li><a href="authorEdit">Exercice UPDATE - Author</a></li>
-    <li><a href="categoryDelete">Exercice DELETE</a></li>
+    <li><a href="categoryDelete">Exercice DELETE - Catégory</a></li>
+    <li><a href="authorDelete">Exercice DELETE - Author</a></li>
 </nav>
 
 <?php

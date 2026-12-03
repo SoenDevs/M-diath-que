@@ -92,8 +92,17 @@ class Author extends Database
         $sql->fetchAll(PDO::FETCH_ASSOC);
     }
 
+    public function countBook()
+    {
+        $sql = $this->db->prepare('SELECT COUNT(*) FROM books WHERE author_id = :id');
+        $sql->bindValue(':id', $this->id, PDO::PARAM_INT);
+        $sql->execute();
+        return $sql->fetchColumn();
+    }
+
     public function delete(){
         $sql = $this->db->prepare('DELETE FROM `authors` WHERE id = :id');
         $sql->bindValue(':id', $this->id, PDO::PARAM_INT);
+        $sql->execute();
     }
 }

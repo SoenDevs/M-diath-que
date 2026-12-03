@@ -29,6 +29,7 @@
 	'rows' => $authors,
 	'actions' => [
 	    ['link'=>'authorEdit?id={id}', 'label' => 'Modifier'],
+	    ['link'=>'authorDelete?id={id}', 'label' => 'Supprimer'],
 	]
 ]) ?>
 
