@@ -1,4 +1,88 @@
-* {
+/* ---------- Base sombre ---------- */
+body {
 	margin: 0;
-	padding: 0;
+	padding: 30px 20px;
+	background: #1a1a1a;
+	color: #ddd;
+	font-family: system-ui, sans-serif;
+	font-size: 15px;
+	line-height: 1.4;
+}
+
+main { max-width: 1300px; margin: 0 auto; }
+
+a { color: #6cb6ff; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ---------- Titres ---------- */
+h1 { margin: 0 0 5px; color: #fff; }
+h1 + a { display: inline-block; margin-bottom: 20px; }
+h1 + a::before { content: "← "; }
+
+h2 {
+	margin: 30px 0 10px;
+	padding-left: 10px;
+	border-left: 3px solid #3a6ea5;
+	font-size: 1.1em;
+	color: #fff;
+}
+
+/* ---------- Tableaux ---------- */
+table {
+	border-collapse: collapse;
+	width: 100%;
+	background: #232323;
+	font-size: 0.9em;
+}
+th, td { border: 1px solid #383838; padding: 6px 10px; text-align: left; overflow-wrap: anywhere; }
+th { background: #2c2c2c; color: #fff; }
+tbody tr:nth-child(even) { background: #262626; }
+tbody tr:hover { background: #2f3a46; }
+
+/* ---------- Formulaires ---------- */
+form {
+	max-width: 420px;
+	margin-bottom: 20px;
+	padding: 15px 20px;
+	background: #232323;
+	border: 1px solid #333;
+	border-radius: 6px;
+}
+label { display: block; margin: 12px 0 4px; color: #bbb; }
+label:first-of-type { margin-top: 0; }
+
+input, textarea, select {
+	width: 100%;
+	padding: 7px;
+	box-sizing: border-box;
+	background: #1a1a1a;
+	color: #ddd;
+	border: 1px solid #444;
+	border-radius: 4px;
+	font: inherit;
+}
+input:focus, textarea:focus, select:focus { outline: none; border-color: #3a6ea5; }
+textarea { min-height: 80px; resize: vertical; }
+
+input[type="submit"], button {
+	width: auto;
+	margin-top: 15px;
+	padding: 7px 16px;
+	background: #3a6ea5;
+	color: #fff;
+	border: none;
+	border-radius: 4px;
+	cursor: pointer;
+}
+input[type="submit"]:hover, button:hover { background: #4a80b8; }
+
+/* ---------- Messages d'erreur (remplace le rouge vif en ligne) ---------- */
+p[style*="red"] {
+	background: #3b1f1f !important;
+	color: #ff9b9b;
+	border-left: 3px solid #d9534f;
+	padding: 6px 10px;
+	margin: 8px 0;
+	border-radius: 4px;
+	font-size: 0.9em;
 }
