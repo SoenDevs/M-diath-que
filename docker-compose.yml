@@ -1,0 +1,47 @@
+services:
+  php:
+    container_name: php-con-6
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: seekode-php-apache
+    volumes:
+      - ./src:/var/www/html/
+    environment:
+      XDEBUG_MODE: debug,developer
+      XDEBUG_CONFIG: remote_enable=1 remote_autostart=1
+    ports:
+      - 8006:80
+    networks:
+      - app-network
+
+  mysql:
+    container_name: mysql-con-6
+    image: mysql
+    volumes:
+      - ./database:/var/lib/mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: pw
+      MYSQL_DATABASE: database
+      MYSQL_USER: user
+      MYSQL_PASSWORD: password
+    networks:
+      - app-network
+
+  phpmyadmin:
+    container_name: phpmyadmin-con-6
+    image: phpmyadmin
+    depends_on:
+      - mysql
+    environment:
+      PMA_HOST: mysql
+      PMA_USER: user
+      PMA_PASSWORD: password
+    ports:
+      - '8086:80'
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
