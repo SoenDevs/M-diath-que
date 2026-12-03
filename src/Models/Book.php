@@ -2,6 +2,7 @@
 
 namespace Models;
 
+use ErrorException;
 use Exception;
 use PDO;
 
@@ -48,6 +49,7 @@ class Book extends Database {
 
     public function setId($value)
     {
+        if (empty($value)) throw new Exception('Vous devez mettre un ID !');
         $this->id = $value;
     }
 

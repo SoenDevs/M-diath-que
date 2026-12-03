@@ -1,13 +1,11 @@
-<?php
-// Variables attendues :
-// $columns : ['nom_colonne_sql' => 'Titre affiché', ...]
-// $rows    : le résultat d'un fetchAll(PDO::FETCH_ASSOC)
-?>
 <table>
 	<thead>
 		<tr>
 			<?php foreach ($columns as $label) { ?>
 				<th><?= htmlspecialchars($label) ?></th>
+			<?php } ?>
+			<?php if (!empty($actions)){ ?>
+			    <th>Action</th>
 			<?php } ?>
 		</tr>
 	</thead>
@@ -22,7 +20,14 @@
 				<?php foreach ($columns as $key => $label) { ?>
 					<td><?= htmlspecialchars($row[$key] ?? '') ?></td>
 				<?php } ?>
+				<?php if (!empty($actions)){ ?>
+				    <td>
+    				    <?php foreach($actions as $action) {?>
+    							<a href="<?= str_replace('{id}',$row['id'],$action["link"]) ?>"><?= $action["label"] ?></a>
+    					<?php } ?>
+					</td>
+				<?php } ?>
 			</tr>
-		<?php } ?>
+		<?php } ?>		    
 	</tbody>
 </table>

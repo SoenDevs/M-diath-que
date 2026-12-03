@@ -40,18 +40,21 @@
 
 <h2>R04 - Tous les livres</h2>
 <?php render('table', true, [
-	'columns' => [
-		'id'          => 'ID',
-		'title'        => 'Titre',
-		'isbn' => 'ID Livre',
-		'publication_year' => 'Date Pub°',
-		'page_count' => 'Nb page',
-		'price' => 'Prix',
-		'statut' => 'Statut',
-		'category_id' => 'Cat ID',
-		'author_id' => 'Auth ID',
-	],
+        'columns' => [
+        'id'          => 'ID',
+        'title'        => 'Titre',
+        'isbn' => 'ID Livre',
+        'publication_year' => 'Date Pub°',
+        'page_count' => 'Nb page',
+        'price' => 'Prix',
+        'statut' => 'Statut',
+        'category_id' => 'Cat ID',
+        'author_id' => 'Auth ID',
+        ],
 	'rows' => $books,
+	'actions' => [
+	    ['link' => 'ex1?id={id}', 'label' => 'Afficher'],
+	],
 ]) ?>
 
 <h2>R05 - Livre dispo</h2>
@@ -115,8 +118,10 @@
 ]) ?>
 
 <h2>R09 - Livre ONE</h2>
+<?php if(!empty($error['ID'])){ ?>
+    <p style="background-color: red;"><?= $error['ID'] ?></p>
+<?php } ?>
 <?php
-
 if (!empty($_GET['id'])) {
     render('table', true, [
         'columns' => [
@@ -139,7 +144,7 @@ if (!empty($_GET['id'])) {
 <?php
 render('default', true, [
 	'title' => 'Acceuil',
-	'css' => 'index',
+	'css' => 'ex1',
 	'content' => ob_get_clean(),
 ]);
 ?>

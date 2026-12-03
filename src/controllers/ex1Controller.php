@@ -1,19 +1,25 @@
 <?php
 
-use Models\Category;
-
 $cat = new Models\Category();
 $aut = new Models\Author();
 $mem = new Models\Membres();
 $boo = new Models\Book();
+$error = [];
 
 $OneBook = "";
 if(!empty($_GET['id'])){
-   $boo->setId([$_GET["id"]]);
-   $OneBook = $boo->get();
+
+    try {
+        $boo->setId($_GET["id"]);
+        $OneBook = $boo->get();
+    }catch(\Exception $e) {
+        $error['ID'] = $e->getMessage();
+    }
+   
 }
 
 render('ex1', false, [
+    'error' => $error,
     'categories' => $cat->getAll(),
 	'authors' => $aut->getAll(),
 	'membres' => $mem->getAll(),
