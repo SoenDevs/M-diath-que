@@ -7,19 +7,30 @@ use PDO;
 
 class Database
 {
+	private static $instance = null;
+
 	protected $db;
 
 	public function __construct()
 	{
-		try {
-			$this->db = new PDO('mysql:host=mysql;dbname=database;charset=utf8', 'user', 'password');
-		} catch (Exception $e) {
-			die('Erreur : ' . $e->getMessage());
-		}
+		$this->db = self::getInstance();
 	}
 
-	public function __destruct()
+	public static function getInstance()
 	{
-		$this->db = NULL;
+		if (self::$instance === null) {
+			try {
+				self::$instance = new PDO(
+					'mysql:host=mysql;dbname=database;charset=utf8mb4',
+					'user',
+					'password',
+					[PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]
+				);
+			} catch (Exception $e) {
+				die('Erreur : ' . $e->getMessage());
+			}
+		}
+
+		return self::$instance;
 	}
 }

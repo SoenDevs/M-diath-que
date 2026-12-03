@@ -11,6 +11,9 @@
 		'description' => 'Description',
 	],
 	'rows' => $categories,
+	// 'actions' => [
+	// ['link' => 'ex2?id={id}', 'label' => 'Modifier'],
+	// ],
 ]) ?>
 
 <h2>R02 Auters ordre ASC</h2>

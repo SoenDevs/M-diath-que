@@ -2,3 +2,4 @@ main { columns: 2; gap: 30px; }
 h2 { margin-top: 20px; }
 table { border-collapse: collapse; width: 100%; break-inside: avoid; }
 th, td { border: 1px solid #999; padding: 4px 8px; }
+label { display: block; margin-bottom: 8px; }

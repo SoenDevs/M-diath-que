@@ -2,7 +2,7 @@
 	<thead>
 		<tr>
 			<?php foreach ($columns as $label) { ?>
-				<th><?= htmlspecialchars($label) ?></th>
+				<th><?= $label ?></th>
 			<?php } ?>
 			<?php if (!empty($actions)){ ?>
 			    <th>Action</th>
@@ -18,7 +18,7 @@
 		<?php foreach ($rows as $row) { ?>
 			<tr>
 				<?php foreach ($columns as $key => $label) { ?>
-					<td><?= htmlspecialchars($row[$key] ?? '') ?></td>
+					<td><?= $row[$key] ?? '' ?></td>
 				<?php } ?>
 				<?php if (!empty($actions)){ ?>
 				    <td>
