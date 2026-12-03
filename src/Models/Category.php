@@ -62,4 +62,20 @@ class Category extends Database
         $sql->bindValue(':id', $this->id, PDO::PARAM_INT);
         return $sql->execute();
 	}
+
+	public function countBooks()
+	{
+        $sql = $this->db->prepare('SELECT COUNT(*) FROM books WHERE category_id = :id');
+        $sql->bindValue(':id', $this->id, PDO::PARAM_INT);
+        $sql->execute();
+        return $sql->fetchColumn();
+	}
+
+	public function delete()
+	{
+        $sql = $this->db->prepare('DELETE FROM categories WHERE id = :id');
+        $sql->bindValue(':id', $this->id, PDO::PARAM_INT);
+        $sql->execute();
+        return $sql->rowCount();
+	}
 }

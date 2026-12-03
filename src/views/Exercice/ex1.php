@@ -13,6 +13,7 @@
 	'rows' => $categories,
 	'actions' => [
 	['link' => 'ex3?id={id}', 'label' => 'Modifier'],
+	['link' => 'ex4?id={id}', 'label' => 'Supprimer'],
 	],
 ]) ?>
 

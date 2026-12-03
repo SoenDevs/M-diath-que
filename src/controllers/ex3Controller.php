@@ -14,6 +14,8 @@ if (!empty($_GET['id'])) {
     } catch (\Exception $e) {
         $error['global'] = $e->getMessage();
     }
+} else {
+    $error['global'] = 'Aucune catégorie choisie.';
 }
 
 if ($category && !empty($_POST)){
