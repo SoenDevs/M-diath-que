@@ -1,9 +1,13 @@
 <?php ob_start() ?>
 
-<h1>Acceuil</h1>
+<h1>Accueil</h1>
 
-<input id="user" type="text" name="" id="">
-<small id="userError"></small>
+<nav>
+    <li><a href="ex1">Exercuce READ</a></li>
+    <li><a href="ex2">Exercuce READ</a></li>
+    <li><a href="ex3">Exercuce READ</a></li>
+    <li><a href="ex4">Exercuce READ</a></li>
+</nav>
 
 <?php
 render('default', true, [

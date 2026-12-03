@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aide-mémoire Git</title>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --card: #ffffff;
+    --text: #1d2330;
+    --muted: #5b6475;
+    --border: #e3e6ec;
+    --accent: #f05033;
+    --accent-soft: #fdece8;
+    --code-bg: #1e2430;
+    --code-text: #e8ecf3;
+    --ok: #1f8a4c;
+    --ok-soft: #e6f5ec;
+    --bad: #c0392b;
+    --bad-soft: #fbeaea;
+    --warn-soft: #fff6e0;
+    --warn: #9a6700;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #12151c;
+      --card: #1a1f29;
+      --text: #e6e9ef;
+      --muted: #9aa3b2;
+      --border: #2a3140;
+      --accent-soft: #3a1f19;
+      --code-bg: #0d1017;
+      --ok-soft: #14301f;
+      --bad-soft: #3a1a1a;
+      --warn-soft: #33290f;
+      --warn: #e0b54a;
+      --ok: #4cc47f;
+      --bad: #ef6b5e;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+  }
+  header {
+    background: linear-gradient(135deg, #f05033, #c2361f);
+    color: #fff;
+    padding: 48px 24px 64px;
+    text-align: center;
+  }
+  header h1 { margin: 0 0 8px; font-size: 2.2rem; }
+  header p { margin: 0; opacity: .9; }
+  main {
+    max-width: 980px;
+    margin: -40px auto 48px;
+    padding: 0 20px;
+    display: grid;
+    gap: 20px;
+  }
+  .golden {
+    background: var(--card);
+    border: 2px solid var(--accent);
+    border-radius: 14px;
+    padding: 20px 24px;
+    display: flex;
+    gap: 24px;
+    justify-content: center;
+    flex-wrap: wrap;
+    font-size: 1.15rem;
+    box-shadow: 0 6px 20px rgba(0,0,0,.08);
+  }
+  .golden strong { color: var(--accent); }
+  .golden span { white-space: nowrap; }
+  section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px 24px;
+  }
+  h2 {
+    margin: 0 0 14px;
+    font-size: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  h2 .num {
+    background: var(--accent);
+    color: #fff;
+    border-radius: 50%;
+    width: 30px; height: 30px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: .95rem;
+    flex-shrink: 0;
+  }
+  .cmd {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 14px;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px dashed var(--border);
+  }
+  .cmd:last-child { border-bottom: none; }
+  .code {
+    position: relative;
+    background: var(--code-bg);
+    color: var(--code-text);
+    font-family: Consolas, "Cascadia Code", monospace;
+    font-size: .92rem;
+    padding: 9px 44px 9px 14px;
+    border-radius: 8px;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  .code button {
+    position: absolute;
+    right: 6px; top: 50%;
+    transform: translateY(-50%);
+    background: #2f3746;
+    color: #cfd6e2;
+    border: none;
+    border-radius: 6px;
+    padding: 4px 7px;
+    font-size: .75rem;
+    cursor: pointer;
+  }
+  .code button:hover { background: var(--accent); color: #fff; }
+  .desc { color: var(--muted); }
+  .flow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 4px 0 18px;
+  }
+  .flow .step {
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 600;
+    font-family: Consolas, monospace;
+    padding: 6px 12px;
+    border-radius: 999px;
+  }
+  .flow .arrow { color: var(--muted); }
+  .two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .box {
+    border-radius: 10px;
+    padding: 14px 18px;
+    border: 1px solid var(--border);
+  }
+  .box h3 { margin: 0 0 8px; font-size: 1.05rem; }
+  .box ul { margin: 0; padding-left: 20px; }
+  .box .freq {
+    display: inline-block;
+    font-size: .8rem;
+    background: var(--accent-soft);
+    color: var(--accent);
+    padding: 2px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+  .note {
+    margin-top: 14px;
+    background: var(--warn-soft);
+    color: var(--warn);
+    border-radius: 10px;
+    padding: 12px 16px;
+  }
+  .msg { display: grid; gap: 8px; }
+  .msg div {
+    padding: 9px 14px;
+    border-radius: 8px;
+    font-family: Consolas, monospace;
+  }
+  .msg .ok { background: var(--ok-soft); color: var(--ok); }
+  .msg .bad { background: var(--bad-soft); color: var(--bad); }
+  .never li { margin-bottom: 4px; }
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: .85rem;
+    padding-bottom: 32px;
+  }
+  @media (max-width: 700px) {
+    .cmd, .two { grid-template-columns: 1fr; }
+    .cmd { gap: 4px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Aide-mémoire Git</h1>
+  <p>Toutes les commandes utiles pour sauvegarder ton projet tout au long de la production</p>
+</header>
+
+<main>
+
+  <div class="golden">
+    <span>✅ Ça marche → <strong>commit</strong></span>
+    <span>🚪 Je m'arrête / je pars → <strong>push</strong></span>
+  </div>
+
+  <section>
+    <h2><span class="num">1</span> Le cycle de tous les jours</h2>
+    <div class="flow">
+      <span class="step">git pull</span><span class="arrow">→</span>
+      <span class="step">coder</span><span class="arrow">→</span>
+      <span class="step">git add .</span><span class="arrow">→</span>
+      <span class="step">git commit</span><span class="arrow">→</span>
+      <span class="step">git push</span>
+    </div>
+    <div class="cmd"><div class="code">git pull</div><div class="desc">Récupérer la dernière version (en début de séance ou sur un autre PC)</div></div>
+    <div class="cmd"><div class="code">git status</div><div class="desc">Voir les fichiers modifiés et les commits pas encore envoyés</div></div>
+    <div class="cmd"><div class="code">git add .</div><div class="desc">Préparer tous les fichiers modifiés</div></div>
+    <div class="cmd"><div class="code">git commit -m "Message"</div><div class="desc">Enregistrer une étape (en local, sur ton PC)</div></div>
+    <div class="cmd"><div class="code">git push</div><div class="desc">Envoyer tous les commits sur GitHub</div></div>
+  </section>
+
+  <section>
+    <h2><span class="num">2</span> Quand faire quoi ?</h2>
+    <div class="two">
+      <div class="box">
+        <span class="freq">≈ toutes les 15 à 45 min</span>
+        <h3>💾 Commit</h3>
+        <ul>
+          <li>Une fonctionnalité qui marche (route, modèle, page, formulaire)</li>
+          <li>Un bug corrigé</li>
+          <li>Un exercice terminé (au moins 1 commit par exercice)</li>
+          <li>Avant un gros changement risqué</li>
+        </ul>
+      </div>
+      <div class="box">
+        <span class="freq">≈ toutes les heures + fin de séance</span>
+        <h3>🚀 Push</h3>
+        <ul>
+          <li><strong>À la fin de chaque séance</strong> (obligatoire)</li>
+          <li>Après 2 ou 3 commits</li>
+          <li>Avant une pause, un changement de PC ou un rendu</li>
+        </ul>
+      </div>
+    </div>
+    <div class="note">
+      💡 Faire plusieurs commits sans push, c'est normal : le push envoie tout d'un coup.<br>
+      ⚠️ Mais tant que tu n'as pas fait de push, tes commits existent <strong>uniquement sur ton PC</strong>.
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">3</span> Écrire un bon message de commit</h2>
+    <div class="msg">
+      <div class="ok">✔ "Ajout du CRUD des livres"</div>
+      <div class="ok">✔ "Correction de la redirection après login"</div>
+      <div class="bad">✘ "modif" · "test" · "aaa" · "fix"</div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">4</span> Voir et vérifier</h2>
+    <div class="cmd"><div class="code">git log --oneline</div><div class="desc">Historique des commits (version courte)</div></div>
+    <div class="cmd"><div class="code">git diff</div><div class="desc">Voir les modifications pas encore ajoutées</div></div>
+    <div class="cmd"><div class="code">git diff --staged</div><div class="desc">Voir les modifications ajoutées (après <code>git add</code>)</div></div>
+    <div class="cmd"><div class="code">git remote -v</div><div class="desc">Voir l'adresse du dépôt GitHub</div></div>
+  </section>
+
+  <section>
+    <h2><span class="num">5</span> Annuler et corriger</h2>
+    <div class="cmd"><div class="code">git restore fichier.php</div><div class="desc">Annuler les modifs d'un fichier (pas encore commitées)</div></div>
+    <div class="cmd"><div class="code">git restore --staged fichier.php</div><div class="desc">Retirer un fichier du <code>git add</code></div></div>
+    <div class="cmd"><div class="code">git commit --amend -m "Nouveau message"</div><div class="desc">Corriger le message du dernier commit (<strong>avant</strong> le push)</div></div>
+  </section>
+
+  <section>
+    <h2><span class="num">6</span> Configuration (une seule fois par PC)</h2>
+    <div class="cmd"><div class="code">git config --global user.name "Ton Nom"</div><div class="desc">Ton nom, qui apparaît dans les commits</div></div>
+    <div class="cmd"><div class="code">git config --global user.email "ton.email@exemple.com"</div><div class="desc">Ton email (le même que sur GitHub)</div></div>
+  </section>
+
+  <section>
+    <h2><span class="num">7</span> Récupérer le projet sur un autre PC</h2>
+    <div class="cmd"><div class="code">git clone https://github.com/SoenDevs/M-diath-que.git</div><div class="desc">Télécharger le projet, puis importer <code>database.sql</code> pour recréer la base</div></div>
+  </section>
+
+  <section>
+    <h2><span class="num">8</span> À ne jamais commiter</h2>
+    <ul class="never">
+      <li>🚫 Le dossier <code>database/</code> (déjà exclu par le <code>.gitignore</code>)</li>
+      <li>🚫 Les mots de passe et les fichiers <code>.env</code></li>
+    </ul>
+  </section>
+
+</main>
+
+<footer>Clique sur « Copier » à côté d'une commande pour la copier dans le presse-papiers.</footer>
+
+<script>
+  document.querySelectorAll('.code').forEach(function (block) {
+    var btn = document.createElement('button');
+    btn.textContent = 'Copier';
+    btn.addEventListener('click', function () {
+      var text = block.firstChild.textContent.trim();
+      navigator.clipboard.writeText(text).then(function () {
+        btn.textContent = 'Copié ✓';
+        setTimeout(function () { btn.textContent = 'Copier'; }, 1500);
+      });
+    });
+    block.appendChild(btn);
+  });
+</script>
+
+</body>
+</html>

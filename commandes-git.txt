@@ -1,0 +1,81 @@
+==================================================
+            AIDE-MEMOIRE GIT - COMMANDES
+==================================================
+
+REGLE D'OR
+  Ca marche          -> commit
+  Je m'arrete / pars -> push
+
+
+--------------------------------------------------
+1. LE CYCLE DE TOUS LES JOURS
+--------------------------------------------------
+git pull                      Recuperer la derniere version (en debut de seance / sur un autre PC)
+git status                    Voir les fichiers modifies et les commits non envoyes
+git add .                     Preparer tous les fichiers modifies
+git commit -m "Message"       Enregistrer une etape (en local)
+git push                      Envoyer les commits sur GitHub
+
+
+--------------------------------------------------
+2. QUAND FAIRE QUOI
+--------------------------------------------------
+COMMIT (souvent, ~toutes les 15-45 min) :
+  - une fonctionnalite qui marche (route, modele, page, formulaire)
+  - un bug corrige
+  - un exercice termine (minimum 1 commit par exercice)
+  - avant un gros changement risque
+
+PUSH (regulierement) :
+  - a la fin de chaque seance (obligatoire)
+  - toutes les heures environ / apres 2-3 commits
+  - avant une pause, un changement de PC ou un rendu
+
+Plusieurs commits sans push = normal. Le push envoie tout d'un coup.
+Attention : tant qu'il n'y a pas de push, les commits sont seulement sur ton PC.
+
+
+--------------------------------------------------
+3. ECRIRE UN BON MESSAGE DE COMMIT
+--------------------------------------------------
+  OK  : "Ajout du CRUD des livres"
+  OK  : "Correction de la redirection apres login"
+  NON : "modif", "test", "aaa", "fix"
+
+
+--------------------------------------------------
+4. VOIR / VERIFIER
+--------------------------------------------------
+git log --oneline             Historique des commits (court)
+git diff                      Voir les modifications pas encore ajoutees
+git diff --staged             Voir les modifications ajoutees (apres git add)
+git remote -v                 Voir l'adresse du depot GitHub
+
+
+--------------------------------------------------
+5. ANNULER / CORRIGER
+--------------------------------------------------
+git restore fichier.php                Annuler les modifs d'un fichier (non commitees)
+git restore --staged fichier.php       Retirer un fichier du "git add"
+git commit --amend -m "Nouveau msg"    Corriger le message du dernier commit (AVANT push)
+
+
+--------------------------------------------------
+6. CONFIGURATION (une seule fois par PC)
+--------------------------------------------------
+git config --global user.name "Ton Nom"
+git config --global user.email "ton.email@exemple.com"
+
+
+--------------------------------------------------
+7. RECUPERER LE PROJET SUR UN AUTRE PC
+--------------------------------------------------
+git clone https://github.com/SoenDevs/M-diath-que.git
+  -> ensuite : importer database.sql pour recreer la base
+
+
+--------------------------------------------------
+A NE JAMAIS COMMITER
+--------------------------------------------------
+  - le dossier database/ (deja exclu par .gitignore)
+  - les mots de passe / fichiers .env
