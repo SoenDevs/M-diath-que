@@ -98,6 +98,22 @@
 	'rows' => $booksRecent,
 ]) ?>
 
+<h2>R08 - Livre petit prix</h2>
+<?php render('table', true, [
+	'columns' => [
+		'id'          => 'ID',
+		'title'        => 'Titre',
+		'isbn' => 'ID Livre',
+		'publication_year' => 'Date Pub°',
+		'page_count' => 'Nb page',
+		'price' => 'Prix',
+		'statut' => 'Statut',
+		'category_id' => 'Cat ID',
+		'author_id' => 'Auth ID',
+	],
+	'rows' => $booksLowPrice,
+]) ?>
+
 <?php
 render('default', true, [
 	'title' => 'Acceuil',

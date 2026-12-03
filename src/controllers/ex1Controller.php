@@ -15,4 +15,5 @@ render('ex1', false, [
 	'booksAvailable' => $boo->getAllAvailable(),
 	'membresActif' => $mem->getAllActif(),
 	'booksRecent' => $boo->getRecentBook(),
+	'booksLowPrice' => $boo->getLowPrice(),
 ]);

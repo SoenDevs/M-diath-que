@@ -38,5 +38,12 @@ class Book extends Database {
         $sql->execute();
         return $sql->fetchAll(PDO::FETCH_ASSOC);
     }
+
+    public function getLowPrice()
+    {
+        $sql = $this->db->prepare('SELECT * FROM books WHERE price<=15 ORDER BY price ASC');
+        $sql->execute();
+        return $sql->fetchAll(PDO::FETCH_ASSOC);
+    }
     
 }
